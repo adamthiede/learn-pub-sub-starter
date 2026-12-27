@@ -1,6 +1,7 @@
 #!/bin/bash
 
 c="$(command -v docker || command -v podman)"
+img="rabbitmq-stomp" #"rabbitmq:3.13-management"
 
 start_or_run () {
     $c inspect peril_rabbitmq > /dev/null 2>&1
@@ -10,7 +11,7 @@ start_or_run () {
         $c start peril_rabbitmq
     else
         echo "Peril RabbitMQ container not found, creating a new one..."
-        $c run -d --name peril_rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3.13-management
+        $c run -d --name peril_rabbitmq -p 61613:61613 -p 5672:5672 -p 15672:15672 $img
     fi
 }
 

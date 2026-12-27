@@ -19,6 +19,15 @@ func main() {
 	}
 	defer conn.Close()
 	fmt.Printf("Connected to %s\n", cstring)
+
+	chn, err := conn.Channel()
+	if err != nil {
+		fmt.Printf("Error: %s\n", err)
+		os.Exit(0)
+	}
+	defer chn.Close()
+	fmt.Printf("%s\n", chn)
+
 	// wait for ctrl+c
 	signalChan := make(chan os.Signal, 1)
 	signal.Notify(signalChan, os.Interrupt)
