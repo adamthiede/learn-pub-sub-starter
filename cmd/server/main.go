@@ -1,7 +1,27 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+	"os/signal"
+)
+import (
+	amqp "github.com/rabbitmq/amqp091-go"
+)
 
 func main() {
 	fmt.Println("Starting Peril server...")
+	cstring := "amqp://guest:guest@localhost:5672/"
+	conn, err := amqp.Dial(cstring)
+	if err != nil {
+		fmt.Printf("Error: %s\n", err)
+		os.Exit(0)
+	}
+	defer conn.Close()
+	fmt.Printf("Connected to %s\n", cstring)
+	// wait for ctrl+c
+	signalChan := make(chan os.Signal, 1)
+	signal.Notify(signalChan, os.Interrupt)
+	<-signalChan
+	fmt.Print("Shutting down...\n")
 }
